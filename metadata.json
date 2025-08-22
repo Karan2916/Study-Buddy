@@ -1,0 +1,5 @@
+{
+  "name": "Personal Study-Buddy",
+  "description": "An AI-powered RAG assistant for your coursework. Upload your PDF course materials, ask questions, and get answers with citations directly from your documents, powered by the Google Gemini API.",
+  "requestFramePermissions": []
+}
