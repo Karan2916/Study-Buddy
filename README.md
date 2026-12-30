@@ -1,20 +1,44 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Personal Study-Buddy
 
-# Run and deploy your AI Studio app
+A browser-based study assistant for asking questions about a course PDF. The
+app extracts text page by page with PDF.js and uses Gemini to answer from that
+document, including source and page citations.
 
-This contains everything you need to run your app locally.
+## Run locally
 
-View your app in AI Studio: https://ai.studio/apps/drive/1DjcRmVhI4dbEFsEUwwHw0NbLSFbULVHI
+Requirements: Node.js, npm, and a Gemini API key.
 
-## Run Locally
+From the repository root:
 
-**Prerequisites:**  Node.js
+```bash
+npm install
+```
 
+Create `.env.local` in the repository root:
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```env
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Start the Vite development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL printed by Vite, upload a PDF, and ask a question about its
+contents. The app loads PDF.js from a CDN, so the browser needs internet access
+for that script.
+
+To check a production build:
+
+```bash
+npm run build
+```
+
+## API-key note
+
+Vite injects the configured Gemini key into the browser application. Treat this
+as a local demo setup: a key included in a client-side bundle is visible to
+users. Restrict the key in Google AI Studio, and use a server-side API proxy
+before deploying this app for public use.
